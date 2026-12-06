@@ -1,5 +1,6 @@
 from algorithms.backtracking import recursive_backtracking
 from algorithms.prim import randomized_prim
+from  algorithms.kruskal import randomized_kruskal
 from cell import Cell
 
 import  pygame
@@ -113,6 +114,25 @@ class Maze:
         upper_right_corner = self.grid[0][len(self.grid[0]) - 1]
         upper_right_corner.delete_wall(1)
 
+    def get_all_edges(self):
+        edges = []
+
+        for y in range(self.height):
+            for x in range(self.width):
+                cell = self.grid[y][x]
+
+                # Правая клетка
+                if x + 1 < self.width:
+                    neighbor = self.grid[y][x + 1]
+                    edges.append((cell, neighbor))
+
+                # Нижняя клетка
+                if y + 1 < self.height:
+                    neighbor = self.grid[y + 1][x]
+                    edges.append((cell, neighbor))
+
+        return edges
+
     @staticmethod
     def maze_generate(algorithm):
         if algorithm == 'recursive_backtracking':
@@ -121,6 +141,10 @@ class Maze:
             maze.make_exit()
         elif algorithm == 'prim':
             randomized_prim(maze)
+            maze.make_entrance()
+            maze.make_exit()
+        elif algorithm == 'kruskal':
+            randomized_kruskal(maze)
             maze.make_entrance()
             maze.make_exit()
 
