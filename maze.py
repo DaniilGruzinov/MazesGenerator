@@ -1,0 +1,126 @@
+from algorithms.backtracking import recursive_backtracking
+from cell import Cell
+
+import  pygame
+
+import random
+
+
+class Maze:
+    DIRECTIONS = [
+        (0, -1),
+        (1, 0),
+        (0, 1),
+        (-1, 0)
+    ]
+
+    def __init__(self, width, height):
+        self.width = width
+        self.height = height
+
+        self.grid = [
+            [Cell(x, y) for x in range(width)]
+            for y in range(height)
+        ]
+
+    def get_unvisited_neighbors(self, cell):
+        neighbors = []
+
+        x, y = cell.x, cell.y
+
+        for dx, dy in self.DIRECTIONS:
+            nx = x + dx
+            ny = y + dy
+
+            # проверяем границы лабиринта
+            if 0 <= nx < self.width and 0 <= ny < self.height:
+
+                neighbor = self.grid[ny][nx]
+
+                if not neighbor.visited:
+                    neighbors.append(neighbor)
+
+        return neighbors
+
+    def get_neighbors(self, cell):
+        neighbors = []
+
+        x, y = cell.x, cell.y
+
+        for dx, dy in self.DIRECTIONS:
+            nx = x + dx
+            ny = y + dy
+
+            # проверяем границы лабиринта
+            if 0 <= nx < self.width and 0 <= ny < self.height:
+
+                neighbor = self.grid[ny][nx]
+
+                neighbors.append(neighbor)
+
+        return neighbors
+
+    def get_random_cell(self):
+        random_row = random.choice(self.grid)
+        return random.choice(random_row)
+
+    def delete_wall(self, cell_1, cell_2):
+        x_1 = cell_1.x
+        y_1 = cell_1.y
+
+        x_2 = cell_2.x
+        y_2 = cell_2.y
+
+        for index, (dx, dy) in enumerate(self.DIRECTIONS):
+            nx = x_2 - x_1
+            ny = y_2 - y_1
+
+            if nx == dx and ny == dy:
+                cell_1.delete_wall(index)
+
+        for index, (dx, dy) in enumerate(self.DIRECTIONS):
+            nx = x_1 - x_2
+            ny = y_1 - y_2
+
+            if nx == dx and ny == dy:
+                cell_2.delete_wall(index)
+
+    def make_entrance(self):
+        lower_left_corner = self.grid[len(self.grid) - 1][0]
+        lower_left_corner.delete_wall(3)
+
+    def make_exit(self):
+        upper_right_corner = self.grid[0][len(self.grid[0]) - 1]
+        upper_right_corner.delete_wall(1)
+
+    @staticmethod
+    def maze_generate(algorithm):
+        if algorithm == 'recursive_backtracking':
+            recursive_backtracking(maze)
+            maze.make_entrance()
+            maze.make_exit()
+
+    def draw(self):
+        screen.fill((255, 255, 255))
+        for row_index, row in enumerate(self.grid):
+            for element_index, element in enumerate(row):
+                for wall_index, wall in enumerate(element.walls):
+                    if wall:
+                        if wall_index == 0:
+                            pygame.draw.rect(screen, (0, 0, 0), (element_index * 20 + 15, row_index * 20 + 15, 20, 2))
+                        elif wall_index == 1:
+                            pygame.draw.rect(screen, (0, 0, 0), (element_index * 20 + 18 + 15, row_index * 20 + 15, 2, 20))
+                        elif wall_index == 2:
+                            pygame.draw.rect(screen, (0, 0, 0), (element_index * 20 + 15, row_index * 20 + 18 + 15, 20, 2))
+                        elif wall_index == 3:
+                            pygame.draw.rect(screen, (0, 0, 0), (element_index * 20 + 15, row_index * 20 + 15, 2, 20))
+
+        pygame.draw.rect(screen, (0, 0, 0), (13, 13, 4, len(self.grid) * 20 - 20 + 4))
+        pygame.draw.rect(screen, (0, 0, 0), (13, 13, len(self.grid[0]) * 20 + 4, 4))
+        pygame.draw.rect(screen, (0, 0, 0), (len(self.grid[0]) * 20 + 15, 13 + 20, 2, len(self.grid) * 20 + 4 - 20))
+        pygame.draw.rect(screen, (0, 0, 0), (13, len(self.grid) * 20 + 15 - 2, len(self.grid[0]) * 20 + 4, 4))
+
+maze = Maze(50, 50)
+
+cell_size = 20
+screen = pygame.display.set_mode((maze.width * cell_size + 30, maze.height * cell_size + 30))
