@@ -120,7 +120,7 @@ class Maze:
         pygame.draw.rect(screen, (0, 0, 0), (len(self.grid[0]) * 20 + 15, 13 + 20, 2, len(self.grid) * 20 + 4 - 20))
         pygame.draw.rect(screen, (0, 0, 0), (13, len(self.grid) * 20 + 15 - 2, len(self.grid[0]) * 20 + 4, 4))
 
-maze = Maze(50, 50)
+maze = Maze(60, 60)
 
 cell_size = 20
 screen = pygame.display.set_mode((maze.width * cell_size + 30, maze.height * cell_size + 30))
