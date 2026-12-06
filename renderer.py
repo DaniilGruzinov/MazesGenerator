@@ -1,5 +1,6 @@
 import pygame
 from maze import maze
+from exporter import save_maze
 
 pygame.init()
 
@@ -14,7 +15,7 @@ pygame.display.set_caption("Maze")
 clock = pygame.time.Clock()
 
 
-def renderer():
+def renderer(saved = False):
     running = True
 
     while running:
@@ -27,3 +28,6 @@ def renderer():
         pygame.display.flip()
 
         clock.tick(fps)
+    else:
+        if saved:
+            save_maze(screen)
