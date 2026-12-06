@@ -1,4 +1,5 @@
 from algorithms.backtracking import recursive_backtracking
+from algorithms.prim import randomized_prim
 from cell import Cell
 
 import  pygame
@@ -60,6 +61,25 @@ class Maze:
 
         return neighbors
 
+    def get_visited_neighbors(self, cell):
+        neighbors = []
+
+        x, y = cell.x, cell.y
+
+        for dx, dy in self.DIRECTIONS:
+            nx = x + dx
+            ny = y + dy
+
+            # проверяем границы лабиринта
+            if 0 <= nx < self.width and 0 <= ny < self.height:
+
+                neighbor = self.grid[ny][nx]
+
+                if neighbor.visited:
+                    neighbors.append(neighbor)
+
+        return neighbors
+
     def get_random_cell(self):
         random_row = random.choice(self.grid)
         return random.choice(random_row)
@@ -97,6 +117,10 @@ class Maze:
     def maze_generate(algorithm):
         if algorithm == 'recursive_backtracking':
             recursive_backtracking(maze)
+            maze.make_entrance()
+            maze.make_exit()
+        elif algorithm == 'prim':
+            randomized_prim(maze)
             maze.make_entrance()
             maze.make_exit()
 
