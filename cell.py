@@ -13,3 +13,7 @@ class Cell:
 
     def to_visit(self):
         self.visited = True
+
+    def reset(self):
+        self.walls = [True, True, True, True]
+        self.visited = False

@@ -133,17 +133,57 @@ class Maze:
 
         return edges
 
+    def set_width(self):
+        trigger = True
+        while trigger:
+            try:
+                self.width = int(input('width: '))
+            except ValueError:
+                print('ValueError, try again')
+            else:
+                if self.width > 0:
+                    trigger = False
+                else:
+                    print('The value must be greater than zero, try again')
+
+    def sit_height(self):
+        trigger = True
+        while trigger:
+            try:
+                self.height = int(input('height: '))
+            except ValueError:
+                print('ValueError, try again')
+            else:
+                if self.height > 0:
+                    trigger = False
+                else:
+                    print('The value must be greater than zero, try again')
+
+    def create_grid(self):
+        self.grid = [
+            [Cell(x, y) for x in range(self.width)]
+            for y in range(self.height)
+        ]
+
+    def set_size(self):
+        self.set_width()
+        self.sit_height()
+        self.create_grid()
+
     @staticmethod
     def maze_generate(algorithm):
         if algorithm == 'recursive_backtracking':
+            maze.reset()
             recursive_backtracking(maze)
             maze.make_entrance()
             maze.make_exit()
         elif algorithm == 'prim':
+            maze.reset()
             randomized_prim(maze)
             maze.make_entrance()
             maze.make_exit()
         elif algorithm == 'kruskal':
+            maze.reset()
             randomized_kruskal(maze)
             maze.make_entrance()
             maze.make_exit()
@@ -155,18 +195,24 @@ class Maze:
                 for wall_index, wall in enumerate(element.walls):
                     if wall:
                         if wall_index == 0:
-                            pygame.draw.rect(screen, (0, 0, 0), (element_index * 20 + 15, row_index * 20 + 15, 20, 2))
+                            pygame.draw.rect(screen, (0, 0, 0), (element_index * cell_size + 15, row_index * cell_size + 15, cell_size, 2))
                         elif wall_index == 1:
-                            pygame.draw.rect(screen, (0, 0, 0), (element_index * 20 + 18 + 15, row_index * 20 + 15, 2, 20))
+                            pygame.draw.rect(screen, (0, 0, 0), (element_index * cell_size + 18 + 15, row_index * cell_size + 15, 2, cell_size))
                         elif wall_index == 2:
-                            pygame.draw.rect(screen, (0, 0, 0), (element_index * 20 + 15, row_index * 20 + 18 + 15, 20, 2))
+                            pygame.draw.rect(screen, (0, 0, 0), (element_index * cell_size + 15, row_index * cell_size + 18 + 15, cell_size, 2))
                         elif wall_index == 3:
-                            pygame.draw.rect(screen, (0, 0, 0), (element_index * 20 + 15, row_index * 20 + 15, 2, 20))
+                            pygame.draw.rect(screen, (0, 0, 0), (element_index * cell_size + 15, row_index * cell_size + 15, 2, cell_size))
 
-        pygame.draw.rect(screen, (0, 0, 0), (13, 13, 4, len(self.grid) * 20 - 20 + 4))
-        pygame.draw.rect(screen, (0, 0, 0), (13, 13, len(self.grid[0]) * 20 + 4, 4))
-        pygame.draw.rect(screen, (0, 0, 0), (len(self.grid[0]) * 20 + 15, 13 + 20, 2, len(self.grid) * 20 + 4 - 20))
-        pygame.draw.rect(screen, (0, 0, 0), (13, len(self.grid) * 20 + 15 - 2, len(self.grid[0]) * 20 + 4, 4))
+        pygame.draw.rect(screen, (0, 0, 0), (13, 13, 4, len(self.grid) * cell_size - cell_size + 4))
+        pygame.draw.rect(screen, (0, 0, 0), (13, 13, len(self.grid[0]) * cell_size + 4, 4))
+        pygame.draw.rect(screen, (0, 0, 0), (len(self.grid[0]) * cell_size + 15, 13 + 20, 2, len(self.grid) * cell_size + 4 - cell_size))
+        pygame.draw.rect(screen, (0, 0, 0), (13, len(self.grid) * cell_size + 15 - 2, len(self.grid[0]) * cell_size + 4, 4))
+
+    def reset(self):
+        for row in self.grid:
+            for cell in row:
+                cell.reset()
+
 
 maze = Maze(60, 60)
 
