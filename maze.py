@@ -16,6 +16,8 @@ class Maze:
         (-1, 0)
     ]
 
+    ALGORITHMS = ['recursive_backtracking', 'prim', 'kruskal']
+
     def __init__(self, width, height):
         self.width = width
         self.height = height
