@@ -215,6 +215,30 @@ class Maze:
             for cell in row:
                 cell.reset()
 
+    def get_number_of_dead_ends(self):
+        dead_ends = 0
+        for row in self.grid:
+            for cell in row:
+                walls_count = 0
+                for wall in cell.walls:
+                    if wall:
+                        walls_count += 1
+                if walls_count == 3:
+                    dead_ends += 1
+        return dead_ends
+
+    def get_number_of_forks(self):
+        forks = 0
+        for row in self.grid:
+            for cell in row:
+                walls_count = 0
+                for wall in cell.walls:
+                    if wall:
+                        walls_count += 1
+                if walls_count < 2:
+                    forks += 1
+        return forks
+
 
 maze = Maze(60, 60)
 
